@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# prévia: trocar por "Allow: /" e "Sitemap: https://www.norionano.com.br/sitemap.xml" ao liberar
