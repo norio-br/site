@@ -387,3 +387,29 @@ a:hover .seta svg,.seta:hover svg{transform:translateX(3px)}
   .atalhos a{flex:1 1 auto;justify-content:center}
   .hero.curto .hero-txt{padding:56px 0}
 }
+
+/* ===== v3.1 · capas de matérias, ilustrações e ajustes de enquadramento ===== */
+.materia{padding:0;overflow:hidden;border-left:0;border-radius:var(--r);box-shadow:var(--sombra);display:flex;flex-direction:column}
+.materia-corpo{padding:16px 20px 20px;display:grid;gap:8px;align-content:start}
+.materia-capa{margin:0;position:relative;aspect-ratio:16/9;background:var(--profundo);overflow:hidden}
+.materia-capa img{width:100%;height:100%;object-fit:cover}
+.materia-capa figcaption{position:absolute;right:8px;bottom:8px;font:500 11px/1.2 var(--f-body);color:#fff;background:rgba(0,39,86,.78);padding:4px 7px;border-radius:4px}
+.materia-capa.sem{display:grid;place-items:center;background:linear-gradient(135deg,var(--marinho),var(--profundo))}
+.materia-capa.sem span{font:800 clamp(20px,2vw,26px)/1.15 var(--f-display);color:#fff;text-align:center;padding:0 24px;max-width:90%}
+.materia-capa.sem figcaption{left:8px;right:auto;background:transparent;color:var(--azul-claro);padding:0}
+.materias{grid-template-columns:repeat(3,1fr);gap:22px}
+.cartao-img.ilus{background:var(--profundo)}
+.cartao-img.ilus img{object-position:60% 55%}
+.cartao-img.ilus figcaption{background:var(--amarelo);color:var(--profundo);font-weight:700}
+.etapas li{display:flex;flex-direction:column}
+.etapa-img{order:-1;margin:0 0 18px;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--profundo);box-shadow:var(--sombra)}
+.etapa-img img{width:100%;height:100%;object-fit:cover}
+/* enquadramento: fotos mantêm o assunto no quadro */
+.split figure img{object-position:50% 22%}
+.pag-img img{object-position:50% 35%}
+@media (max-width:1080px){.materias{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.etapa-img{aspect-ratio:16/9}}
+@media (max-width:560px){.materias{grid-template-columns:1fr}.etapas{gap:36px}}
+.pessoas img{height:auto}
+@media (max-width:900px){.solucoes.tres .cartao-img{aspect-ratio:4/3}}
+@media (max-width:560px){.pessoas img{height:100%}}
