@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Mono:wght@500&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=2.2">
+<link rel="stylesheet" href="css/style.css?v=2.3">
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -47,6 +47,11 @@
         <div class="campo"><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" required></div>
         <div class="campo"><label for="f-org">Empresa ou instituição</label><input id="f-org" name="organizacao" autocomplete="organization"></div>
         <div class="campo"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="campo"><label for="f-seg">Segmento</label>
+          <select id="f-seg" name="segmento">
+            <option>Selecione</option><option>Agronegócio e controle de vetores</option><option>Saúde humana e farmacêutica</option><option>Cosmética e dermatologia</option><option>Saúde animal</option><option>Indústria de materiais, tintas e revestimentos</option><option>Setor público</option><option>Universidade ou instituto de pesquisa</option><option>Outro</option>
+          </select></div>
+        <div class="campo"><label for="f-cargo">Cargo ou área</label><input id="f-cargo" name="cargo" autocomplete="organization-title" placeholder="Ex.: P&amp;D, compras, diretoria"></div>
         <div class="campo"><label for="f-assunto">Assunto</label>
           <select id="f-assunto" name="assunto">
             <option>Informações gerais</option><option>Proposta de P&amp;D</option><option>Aruex</option><option>Agritech</option><option>Healthcare</option><option>Smart materials</option><option>Petcare</option><option>Imprensa</option>
@@ -86,6 +91,8 @@
   </div>
 </footer>
 
-<script src="js/site.js?v=2.2"></script>
+<a class="zap" href="https://wa.me/5547997687506" target="_blank" rel="noopener" aria-label="Conversar com a Nório pelo WhatsApp (abre em nova aba)"><span class="zap-ponto" aria-hidden="true"></span>WhatsApp</a>
+
+<script src="js/site.js?v=2.3"></script>
 </body>
 </html>

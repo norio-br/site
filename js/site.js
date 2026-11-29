@@ -24,7 +24,8 @@
     if(!f.elements.consentimento.checked) falta.push('concordância com a política de privacidade');
     if(falta.length){err.textContent='Falta preencher: '+falta.join(', ')+'.';err.hidden=false;err.focus&&err.setAttribute('tabindex','-1');err.focus();return;}
     err.hidden=true;
-    var corpo='Nome: '+f.elements.nome.value+'\nEmpresa/instituição: '+f.elements.organizacao.value+'\nE-mail: '+f.elements.email.value+'\n\n'+f.elements.mensagem.value;
+    var seg=f.elements.segmento&&f.elements.segmento.selectedIndex>0?f.elements.segmento.value:'';
+    var corpo='Nome: '+f.elements.nome.value+'\nEmpresa/instituição: '+f.elements.organizacao.value+(seg?'\nSegmento: '+seg:'')+(f.elements.cargo&&f.elements.cargo.value.trim()?'\nCargo/área: '+f.elements.cargo.value:'')+'\nE-mail: '+f.elements.email.value+'\n\n'+f.elements.mensagem.value;
     location.href='mailto:'+f.getAttribute('data-para')+'?subject='+encodeURIComponent('[Site] '+sel.value)+'&body='+encodeURIComponent(corpo);
   });
 })();
