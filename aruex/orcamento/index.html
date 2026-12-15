@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#043D08">
 <link rel="icon" href="img/norio-logo-marinho-quadrado.png">
 <link rel="preload" href="fontes/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="aruex.css?v=0.3">
+<link rel="stylesheet" href="aruex.css?v=0.4">
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -221,7 +221,6 @@
           <ol class="trilha" aria-label="Etapas do formulário">
             <li class="ativa" data-p="1"><span>1</span>Contato</li>
             <li data-p="2"><span>2</span>Instituição</li>
-            <li data-p="3"><span>3</span>Pedido</li>
           </ol>
 
           <fieldset class="etapa ativa" data-etapa="1">
@@ -233,35 +232,18 @@
           </fieldset>
 
           <fieldset class="etapa" data-etapa="2" hidden>
-            <legend>Instituição ou empresa</legend>
-            <div class="campo inteira"><label for="f-org">Prefeitura, empresa ou instituição <i>*</i></label><input id="f-org" name="Instituição" autocomplete="organization" required></div>
-            <div class="campo"><label for="f-tipo">Tipo <i>*</i></label>
+            <legend>Instituição</legend>
+            <div class="campo inteira"><label for="f-doc">CNPJ / CPF <i>*</i></label><input id="f-doc" name="CNPJ/CPF" inputmode="numeric" placeholder="00.000.000/0000-00" maxlength="18" required></div>
+            <div class="campo inteira"><label for="f-tipo">Tipo <i>*</i></label>
               <select id="f-tipo" name="Tipo" required>
-                <option value="">Selecione</option><option>Prefeitura ou órgão público</option><option>Empresa de controle de pragas e vetores</option><option>Propriedade rural ou cooperativa</option><option>Distribuidor ou revenda</option><option>Outro</option>
+                <option value="">Selecione</option><option>Prefeitura</option><option>Empresa</option><option>Instituição</option><option>Pessoa física</option>
               </select></div>
-            <div class="campo"><label for="f-doc">CNPJ</label><input id="f-doc" name="CNPJ" inputmode="numeric" placeholder="00.000.000/0000-00" maxlength="18"></div>
             <div class="campo"><label for="f-cidade">Cidade <i>*</i></label><input id="f-cidade" name="Cidade" autocomplete="address-level2" required></div>
             <div class="campo"><label for="f-uf">Estado <i>*</i></label>
               <select id="f-uf" name="UF" required><option value="">Selecione</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select></div>
-          </fieldset>
-
-          <fieldset class="etapa" data-etapa="3" hidden>
-            <legend>Sua solicitação</legend>
-            <div class="campo inteira"><span class="rot" id="r-interesse">O que você precisa? <i>*</i></span>
-              <div class="opcoes" role="radiogroup" aria-labelledby="r-interesse">
-                <label><input type="radio" name="Interesse" value="Orçamento" checked> Orçamento</label>
-                <label><input type="radio" name="Interesse" value="Compra"> Compra</label>
-                <label><input type="radio" name="Interesse" value="Demonstração técnica"> Demonstração técnica</label>
-                <label><input type="radio" name="Interesse" value="Representação comercial"> Representação</label>
-              </div></div>
-            <div class="campo"><label for="f-qtd">Quantidade estimada (galões de 5 L)</label>
-              <div class="qtd"><button type="button" class="qtd-b" data-d="-1" aria-label="Diminuir">−</button><input id="f-qtd" name="Quantidade (galões de 5 L)" type="number" min="1" step="1" inputmode="numeric" value="1"><button type="button" class="qtd-b" data-d="1" aria-label="Aumentar">+</button></div>
-              <small class="dica" id="f-qtd-dica">1 galão = 20 L de calda pronta (diluição 1:3)</small></div>
-            <div class="campo"><label for="f-prazo">Prazo desejado</label>
-              <select id="f-prazo" name="Prazo"><option value="">Selecione</option><option>Imediato</option><option>Até 30 dias</option><option>De 1 a 3 meses</option><option>Mais de 3 meses</option><option>Ainda não definido</option></select></div>
-            <div class="campo inteira"><label for="f-alvo">Uso pretendido</label>
-              <select id="f-alvo" name="Uso pretendido"><option value="">Selecione</option><option>Maruim</option><option>Borrachudo</option><option>Mosquitos (Aedes e Culex)</option><option>Mais de um</option><option>Outro</option></select></div>
-            <div class="campo inteira"><label for="f-msg">Mensagem</label><textarea id="f-msg" name="Mensagem" rows="3" placeholder="Área a tratar, tipo de criadouro, frequência de aplicação, dúvidas"></textarea></div>
+            <div class="campo"><label for="f-area">Tamanho da área para aplicação <i>*</i></label>
+              <div class="area-grp"><input id="f-area" name="Tamanho da área para aplicação" type="number" min="0" step="any" inputmode="decimal" placeholder="ex.: 5000" required><select id="f-area-un" name="Unidade da área"><option>m²</option><option>hectares</option><option>km²</option></select></div>
+              <small class="dica">A Nório calcula a quantidade de produto a partir da área.</small></div>
             <div class="campo inteira check"><input id="f-lgpd" name="Consentimento LGPD" type="checkbox" value="Sim" required><label for="f-lgpd">Concordo com o uso destes dados pela Nório para responder a esta solicitação. <i>*</i></label></div>
           </fieldset>
 
@@ -316,7 +298,7 @@
 
 <a class="cta-movel" href="#orcamento">Solicitar orçamento</a>
 
-<script src="config.js?v=0.3"></script>
-<script src="aruex.js?v=0.3.1"></script>
+<script src="config.js?v=0.4"></script>
+<script src="aruex.js?v=0.4"></script>
 </body>
 </html>

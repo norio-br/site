@@ -307,3 +307,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--verde-2);box-shadow:0
   .ok-ico path{stroke-dashoffset:0}
 }
 .nw{white-space:nowrap}
+
+/* campo de área (input + unidade) — adicionado na revisão do formulário */
+.area-grp{display:flex;gap:8px;align-items:stretch}
+.area-grp input{flex:1 1 auto;min-width:0}
+.area-grp select{flex:0 0 auto;width:auto}

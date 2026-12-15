@@ -66,8 +66,8 @@
     atual = n;
     etapas.forEach(function (f, i) { var on = i + 1 === n; f.hidden = !on; f.classList.toggle("ativa", on); });
     trilha.forEach(function (li, i) { li.classList.toggle("ativa", i + 1 === n); li.classList.toggle("feita", i + 1 < n); });
-    barra.style.width = (n / 3 * 100) + "%";
-    bVoltar.hidden = n === 1; bAvancar.hidden = n === 3; bEnviar.hidden = n !== 3;
+    barra.style.width = (n / 2 * 100) + "%";
+    bVoltar.hidden = n === 1; bAvancar.hidden = n === 2; bEnviar.hidden = n !== 2;
     erro.hidden = true;
   }
   function validaEtapa(n) {
@@ -79,7 +79,7 @@
       else if (c.required && !c.value.trim()) bad = true;
       else if (c.type === "email" && c.value && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.value.trim())) { bad = true; nome = "E-mail válido"; }
       else if (c.type === "tel" && c.value && c.value.replace(/\D/g, "").length < 10) { bad = true; nome = "Telefone com DDD"; }
-      else if (c.id === "f-doc" && c.value && c.value.replace(/\D/g, "").length !== 14) { bad = true; nome = "CNPJ com 14 dígitos"; }
+      else if (c.id === "f-doc" && c.value) { var _nd = c.value.replace(/\D/g, "").length; if (_nd !== 11 && _nd !== 14) { bad = true; nome = "CNPJ (14 dígitos) ou CPF (11 dígitos)"; } }
       c.setAttribute("aria-invalid", bad ? "true" : "false");
       if (bad) { msgs.push(c.type === "checkbox" ? "o consentimento" : nome); if (!primeiro) primeiro = c; }
     });
@@ -91,29 +91,28 @@
   function focaEtapa() { var c = etapas[atual - 1].querySelector("input,select"); if (c) c.focus({ preventScroll: true }); form.scrollIntoView({ behavior: semMovimento ? "auto" : "smooth", block: "start" }); }
   form.addEventListener("input", function (e) { if (e.target.getAttribute("aria-invalid") === "true") e.target.setAttribute("aria-invalid", "false"); });
   // Enter avança em vez de enviar antes da hora
-  form.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.tagName !== "TEXTAREA" && atual < 3) { e.preventDefault(); bAvancar.click(); } });
+  form.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.tagName !== "TEXTAREA" && atual < 2) { e.preventDefault(); bAvancar.click(); } });
 
   // máscaras leves
-  var tel = doc.getElementById("f-tel"), cnpj = doc.getElementById("f-doc");
+  var tel = doc.getElementById("f-tel");
   tel.addEventListener("input", function () {
     var d = tel.value.replace(/\D/g, "").slice(0, 11);
     tel.value = d.length > 10 ? "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7) : d.length > 6 ? "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6) : d.length > 2 ? "(" + d.slice(0, 2) + ") " + d.slice(2) : d;
   });
-  cnpj.addEventListener("input", function () {
-    var d = cnpj.value.replace(/\D/g, "").slice(0, 14), r = d;
-    if (d.length > 12) r = d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d+)/, "$1.$2.$3/$4-$5");
-    else if (d.length > 8) r = d.replace(/^(\d{2})(\d{3})(\d{3})(\d+)/, "$1.$2.$3/$4");
-    else if (d.length > 5) r = d.replace(/^(\d{2})(\d{3})(\d+)/, "$1.$2.$3");
-    else if (d.length > 2) r = d.replace(/^(\d{2})(\d+)/, "$1.$2");
-    cnpj.value = r;
+  // documento: CNPJ (14 díg.) ou CPF (11 díg.), máscara pelo tamanho
+  var fdoc = doc.getElementById("f-doc");
+  fdoc.addEventListener("input", function () {
+    var d = fdoc.value.replace(/\D/g, "").slice(0, 14), r = d;
+    if (d.length <= 11) {
+      if (d.length > 9) r = d.replace(/^(\d{3})(\d{3})(\d{3})(\d+)/, "$1.$2.$3-$4");
+      else if (d.length > 6) r = d.replace(/^(\d{3})(\d{3})(\d+)/, "$1.$2.$3");
+      else if (d.length > 3) r = d.replace(/^(\d{3})(\d+)/, "$1.$2");
+    } else {
+      if (d.length > 12) r = d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d+)/, "$1.$2.$3/$4-$5");
+      else r = d.replace(/^(\d{2})(\d{3})(\d{3})(\d+)/, "$1.$2.$3/$4");
+    }
+    fdoc.value = r;
   });
-  // quantidade com botões e rendimento de calda
-  var qtd = doc.getElementById("f-qtd"), dica = doc.getElementById("f-qtd-dica");
-  function rende() { var n = Math.max(1, parseInt(qtd.value, 10) || 1); dica.textContent = n + (n === 1 ? " galão" : " galões") + " = " + (n * 20).toLocaleString("pt-BR") + " L de calda pronta (diluição 1:3)"; }
-  [].slice.call(doc.querySelectorAll(".qtd-b")).forEach(function (b) {
-    b.addEventListener("click", function () { qtd.value = Math.max(1, (parseInt(qtd.value, 10) || 1) + (+b.dataset.d)); rende(); });
-  });
-  qtd.addEventListener("input", rende);
 
   /* ---------- 3. PDF (gerador próprio, PDF 1.4, Helvetica WinAnsi + logo JPEG) ---------- */
   var WIN = { "\u2013": 150, "\u2014": 151, "\u2018": 145, "\u2019": 146, "\u201C": 147, "\u201D": 148, "\u2022": 149, "\u2026": 133, "\u20AC": 128, "\u2212": 45 };
@@ -149,7 +148,7 @@
       txt(A4W - M - 240, A4H - 62, 10, "0.84 0.89 0.95", "Protocolo " + prot + " · " + quando, false);
       y = A4H - 128;
       if (primeira) {
-        txt(M, y, 20, MAR, dados["Instituição"] || "Solicitação", true); y -= 18;
+        txt(M, y, 20, MAR, dados["Nome"] || dados["Tipo"] || "Solicitação", true); y -= 18;
         txt(M, y, 11, CIN, (dados["Tipo"] || "") + "  ·  " + (dados["Cidade"] || "") + " / " + (dados["UF"] || ""), false); y -= 26;
       }
     }
@@ -173,9 +172,11 @@
     secao("Contato");
     campo("Nome", dados["Nome"]); campo("Cargo ou função", dados["Cargo"]); campo("E-mail", dados["E-mail"]); campo("Telefone / WhatsApp", dados["Telefone"]);
     secao("Instituição");
-    campo("Instituição", dados["Instituição"]); campo("Tipo", dados["Tipo"]); campo("CNPJ", dados["CNPJ"]); campo("Cidade / UF", (dados["Cidade"] || "") + " / " + (dados["UF"] || ""));
+    campo("CNPJ / CPF", dados["CNPJ/CPF"]);
+    campo("Tipo", dados["Tipo"]);
+    campo("Cidade / UF", (dados["Cidade"] || "") + " / " + (dados["UF"] || ""));
     secao("Solicitação");
-    campo("Interesse", dados["Interesse"]); campo("Quantidade", q ? q + " galão(ões) de 5 L" : ""); campo("Prazo desejado", dados["Prazo"]); campo("Uso pretendido", dados["Uso pretendido"]); campo("Mensagem", dados["Mensagem"]);
+    campo("Tamanho da área", dados["Tamanho da área para aplicação"] ? dados["Tamanho da área para aplicação"] + " " + (dados["Unidade da área"] || "") : "");
     secao("Registro");
     campo("Consentimento LGPD", dados["Consentimento LGPD"] === "Sim" ? "Sim, autorizou o uso dos dados para resposta" : "Não");
     campo("Origem", "Página Aruex (QR Code do flyer) · " + location.href.split("#")[0].split("?")[0]);
@@ -235,11 +236,12 @@
   }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (atual < 3) { bAvancar.click(); return; }
-    if (!validaEtapa(3)) return;
+    if (atual < 2) { bAvancar.click(); return; }
+    if (!validaEtapa(2)) return;
     if (form.elements["_site"].value) return; // robô
     var dados = coleta(), prot = protocolo(), quando = new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
     var pdf = gerarPDF(dados, prot, quando), nomeArq = "Orcamento-Aruex_" + prot + ".pdf", url = URL.createObjectURL(pdf);
+    window.__ultimoPDF = pdf;
     bEnviar.disabled = true; bEnviar.classList.add("enviando"); bEnviar.lastChild.textContent = " Enviando…";
     if (!CFG.endpoint) { mostraOk(false, prot, url, nomeArq, dados); return; }
     var fd = new FormData(); fd.append("protocolo", prot); fd.append("dados", JSON.stringify(dados)); fd.append("pdf", pdf, nomeArq);
@@ -274,11 +276,23 @@
     ok.scrollIntoView({ behavior: semMovimento ? "auto" : "smooth", block: "center" });
   }
   doc.getElementById("ok-nova").addEventListener("click", function () {
-    form.reset(); rende(); ok.hidden = true; form.hidden = false; vaiPara(1);
+    form.reset(); ok.hidden = true; form.hidden = false; vaiPara(1);
     bEnviar.disabled = false; bEnviar.classList.remove("enviando"); bEnviar.lastChild.textContent = "Enviar solicitação";
     form.querySelector("input").focus();
   });
-  vaiPara(1); rende();
+  vaiPara(1);
+  // no visualizador do Artifact, baixa o PDF pela API de downloads (no site normal, window.claude não existe e o link baixa direto)
+  (function () {
+    var btn = doc.getElementById("ok-pdf");
+    if (!btn) return;
+    btn.addEventListener("click", function (ev) {
+      if (!(window.claude && window.claude.use) || !window.__ultimoPDF) return;
+      ev.preventDefault();
+      Promise.resolve(window.claude.use("downloads")).then(function (dl) {
+        if (dl) return dl.save({ filename: btn.download || "Orcamento-Aruex.pdf", data: window.__ultimoPDF });
+      }).catch(function () {});
+    });
+  })();
   // expõe para testes automatizados
   window.__aruex = { gerarPDF: gerarPDF, coleta: coleta };
 })();
