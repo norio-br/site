@@ -312,3 +312,16 @@ input:focus,select:focus,textarea:focus{border-color:var(--verde-2);box-shadow:0
 .area-grp{display:flex;gap:8px;align-items:stretch}
 .area-grp input{flex:1 1 auto;min-width:0}
 .area-grp select{flex:0 0 auto;width:auto}
+
+/* resultado em campo — gráfico circular (v0.5) */
+.resultado{background:#fff;border-bottom:1px solid var(--linha)}
+.resultado .wrap{padding-block:clamp(40px,6vh,76px)}
+.res-grade{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.gauge{margin:0}
+.gauge svg{width:clamp(180px,22vw,236px);height:auto;display:block}
+.gauge .g-track{fill:none;stroke:var(--menta-2);stroke-width:16}
+.gauge .g-prog{fill:none;stroke:var(--verde-2);stroke-width:16;stroke-linecap:round;stroke-dasharray:432.3 502.7}
+.gauge .g-num{fill:var(--verde);font:800 56px/1 var(--f-display);text-anchor:middle;font-variant-numeric:tabular-nums}
+.gauge .g-cap{fill:var(--muted);font:600 18px/1 var(--f-body);text-anchor:middle;letter-spacing:.03em}
+.res-txt h2{max-width:18ch;margin:.12em 0 .35em}
+@media (max-width:860px){.res-grade{grid-template-columns:1fr;justify-items:center;text-align:center}.res-txt h2{max-width:24ch}}
